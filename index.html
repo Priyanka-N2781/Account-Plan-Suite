@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive, agentic Company Research Assistant and Account Plan Generator. Research target companies and dynamically generate tailored strategic plans.">
+  <title>AI Company Research Assistant & Account Plan Generator</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Area -->
+    <header>
+      <div class="logo-section">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.25z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Research & Account Suite</h1>
+          <p>Agentic Multi-Turn Co-Pilot</p>
+        </div>
+      </div>
+
+      <div class="dashboard-metrics">
+        <button id="voice-tts-toggle" class="btn-secondary" title="Toggle AI voice output" style="padding: 6px 12px;">
+          <svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          Voice Feedback: Off
+        </button>
+
+        <div class="persona-select-container" style="display: flex; gap: 8px; align-items: center;">
+          <input type="password" id="api-key-input" class="chat-input" placeholder="Gemini API Key..." style="width: 140px; padding: 4px 8px; font-size: 0.8rem; height: auto;" />
+          <button id="save-api-key-btn" class="btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;">Save</button>
+        </div>
+
+        <div class="persona-select-container">
+          <label for="persona-force">Persona Mode:</label>
+          <select id="persona-force" class="persona-select">
+            <option value="Auto">Auto-Detect</option>
+            <option value="Normal">Normal User</option>
+            <option value="Efficient">Efficient User</option>
+            <option value="Confused">Confused User</option>
+            <option value="Chatty">Chatty User</option>
+            <option value="Edge-Case">Edge-Case User</option>
+          </select>
+        </div>
+
+        <div class="metric-badge persona-badge">
+          <span id="detected-persona-label">Persona: Normal</span>
+        </div>
+        
+        <div class="metric-badge">
+          <div class="metric-dot pulse"></div>
+          <span id="current-state-label">State 1: Greeting</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar: Chat Panel (Left) -->
+    <aside class="chat-sidebar" aria-label="Conversation Chat">
+      <div id="chat-messages-container" class="chat-messages">
+        <!-- Initial Greeting Message -->
+        <div class="message assistant">
+          <div class="message-bubble">
+            Hello! I am your AI Company Research Assistant & Account Plan Generator. Let's work together to research and build a tailored, ready-to-use Account Plan for your prospects.
+          </div>
+          <div class="message-info">Just now</div>
+        </div>
+      </div>
+
+      <!-- Voice and text inputs -->
+      <div class="chat-input-container">
+        <!-- Voice-activation visualizer bar -->
+        <div id="voice-waves" class="voice-visualizer">
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+          <span style="font-size: 0.72rem; color: var(--accent-secondary); margin-left: 6px; font-family: var(--font-sans);">Listening... Speak now</span>
+        </div>
+
+        <div class="chat-input-wrapper">
+          <!-- Voice Button -->
+          <button id="mic-toggle-btn" class="chat-action-btn mic-btn" title="Speak to agent">
+            <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+              <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+            </svg>
+          </button>
+          
+          <!-- Text Input -->
+          <input type="text" id="chat-text-input" class="chat-input" placeholder="Type here (e.g. Research Tesla)..." autocomplete="off" />
+          
+          <!-- Send Button -->
+          <button id="chat-send-btn" class="chat-action-btn send-btn" title="Send message">
+            <svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Display (Right) -->
+    <main class="main-display">
+      <!-- Account Plan Document Space -->
+      <section id="plan-workspace" class="plan-workspace-container">
+        <div class="editor-header">
+          <div class="editor-title">
+            <h2>Prospect Account Strategic Plan</h2>
+            <p>Exportable, editable, and optimized for strategic pitches.</p>
+          </div>
+          <div class="editor-actions">
+            <button id="copy-plan-btn" class="btn-secondary">
+              <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24">
+                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+              </svg>
+              Copy Text
+            </button>
+            <button id="download-plan-btn" class="btn-primary">
+              <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24">
+                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+              </svg>
+              Download Plan
+            </button>
+          </div>
+        </div>
+
+        <div id="plan-document-viewport" class="document-container">
+          <!-- Empty State (Shown before research runs) -->
+          <div id="document-empty-state" class="empty-state">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+            </svg>
+            <h3>No Account Plan Generated Yet</h3>
+            <p>Tell the agent which company you'd like to research in the chat sidebar to build a strategic overview.</p>
+          </div>
+
+          <!-- Generated Account Plan Content -->
+          <div id="document-plan-sections" style="display: none;">
+            <!-- Sections will be rendered here dynamically -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Element -->
+  <div id="toast" class="toast-msg" aria-live="polite">
+    <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+    </svg>
+    <span id="toast-text">Plan copied to clipboard!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
