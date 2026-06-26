@@ -1,189 +1,305 @@
-# 🤖 AI Company Research Assistant & Account Plan Generator
+# AI Company Research Assistant & Account Plan Generator
 
-> An **agentic, multi-turn co-pilot** that researches target companies and dynamically generates tailored, strategic Account Plans — powered by the **Google Gemini API** with voice input/output support.
-
----
-
-## 📸 Overview
-
-This web application simulates an intelligent sales enablement assistant. Through a conversational chat interface, the agent guides users step-by-step from initial company research all the way through to a polished, exportable Account Plan — adapting its responses based on the detected user persona.
+An intelligent, multi-turn AI-powered sales enablement assistant that researches target companies and generates tailored Account Plans through a conversational workflow. The application leverages the Google Gemini API to simulate company research, detect user personas, resolve strategic conflicts, and produce editable account plans with optional voice interaction.
 
 ---
 
-## ✨ Key Features
+## Overview
 
-| Feature | Description |
-|---|---|
-| 🧠 **Agentic Multi-Turn Conversation** | 5-state finite state machine manages the full conversation lifecycle |
-| 👤 **Persona Detection** | Automatically detects user communication style (Efficient, Confused, Chatty, Edge-Case, Normal) and tailors responses accordingly |
-| 🔬 **Simulated AI Research** | Simulates live agent research logs with animated steps (search, analysis, conflict detection) |
-| ⚔️ **Conflict Resolution** | Surfaces strategic data conflicts and prompts the user to resolve ambiguity before plan generation |
-| 📄 **Dynamic Account Plan Generation** | Renders a structured, section-based account plan in a live document workspace |
-| ✏️ **Iterative Editing** | Supports natural language edit commands to refine sections of the generated plan |
-| 🎙️ **Voice Input (STT)** | Microphone button for speech-to-text input using the Web Speech API |
-| 🔊 **Voice Output (TTS)** | Toggleable AI voice feedback that reads agent responses aloud |
-| 📋 **Copy & Download** | One-click copy to clipboard and `.txt` download for the generated plan |
-| 🔑 **API Key Management** | Secure, client-side API key storage in `localStorage` |
+The AI Company Research Assistant is designed to streamline the account planning process for sales professionals. Instead of manually researching organizations and preparing sales strategies, users interact with an AI agent that guides them through a structured conversation.
+
+The assistant gathers company information, understands the sales objective, performs simulated research, identifies conflicting business insights, and generates a professional Account Plan that can be refined through natural language instructions.
 
 ---
 
-## 🗺️ Agent State Machine
+## Features
 
-The conversation follows a strict 5-state flow:
+### Multi-Turn Conversational Workflow
 
+* Five-stage finite state machine for structured conversations
+* Guided interaction from research initiation to account plan completion
+* Context-aware responses throughout the conversation
+
+### Persona Detection
+
+* Automatically identifies user communication style
+* Supports Efficient, Normal, Chatty, Confused, and Edge-Case personas
+* Tailors responses based on detected behavior
+
+### AI-Powered Research
+
+* Uses the Google Gemini API for company research
+* Simulates agent reasoning with animated research logs
+* Generates structured company insights
+
+### Conflict Resolution
+
+* Detects conflicting strategic information
+* Requests clarification before generating recommendations
+* Produces more accurate account plans
+
+### Dynamic Account Plan Generation
+
+Generates structured account plans containing sections such as:
+
+* Company Overview
+* Business Challenges
+* Opportunities
+* Stakeholder Analysis
+* Value Proposition
+* Sales Strategy
+* Next Steps
+
+### Iterative Editing
+
+* Modify any section using natural language
+* Instant updates without regenerating the entire document
+
+### Voice Support
+
+* Speech-to-Text using the Web Speech API
+* Text-to-Speech for AI responses
+* Toggle voice feedback on or off
+
+### Export Options
+
+* Copy account plans to the clipboard
+* Download plans as `.txt` files
+
+### API Key Management
+
+* Secure client-side storage using `localStorage`
+* API key is never stored on a backend server
+
+---
+
+## Conversation Workflow
+
+The application follows a five-stage conversational process.
+
+```text
+State 1
+Greeting & Persona Assessment
+        │
+        ▼
+State 2
+Company & Pitch Goal Collection
+        │
+        ▼
+State 3
+Research & Strategic Analysis
+        │
+        ▼
+State 4
+Account Plan Generation
+        │
+        ▼
+State 5
+Iterative Editing
 ```
-State 1: Greeting & Persona Assessment
-       ↓
-State 2: Requisite Gathering (Company + Pitch Goal)
-       ↓
-State 3: Research & Synthesis (Simulated Agent Logs + Conflict)
-       ↓
-State 4: Draft Account Plan (Plan rendered to workspace)
-       ↓
-State 5: Iterative Editing (Natural language plan edits)
-```
 
 ---
 
-## 🏢 Pre-loaded Company Database
+## Supported Companies
 
-The agent ships with high-fidelity mock research data for the following companies:
+The application includes predefined research profiles for:
 
-- **Tesla, Inc.** — Automotive & Clean Energy
-- **Salesforce, Inc.** — Enterprise Software / SaaS
-- **Novartis AG** — Pharmaceuticals & Biotech
-- **Wipro Limited** — IT Services & Consulting
-- **Eightfold AI** — Talent Intelligence & HR Tech
+* Tesla, Inc.
+* Salesforce, Inc.
+* Novartis AG
+* Wipro Limited
+* Eightfold AI
 
-> For any other company name, the agent generates a plausible generic profile using the Gemini API.
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| **Structure** | HTML5 |
-| **Styling** | Vanilla CSS (custom design system, dark mode, glassmorphism) |
-| **Logic** | Vanilla JavaScript (ES Modules) |
-| **Build Tool** | [Vite](https://vitejs.dev/) v8 |
-| **AI / LLM** | [Google Gemini API](https://ai.google.dev/) (`gemini-2.0-flash`) |
-| **Voice** | Web Speech API (SpeechSynthesis + SpeechRecognition) |
-| **Deployment** | GitHub Pages (via GitHub Actions) |
+For other organizations, the assistant dynamically generates a research profile using the Google Gemini API.
 
 ---
 
-## 📁 Project Structure
+## Technology Stack
 
-```
+| Layer                | Technology                  |
+| -------------------- | --------------------------- |
+| Frontend             | HTML5                       |
+| Styling              | Vanilla CSS                 |
+| Programming Language | JavaScript (ES Modules)     |
+| Build Tool           | Vite                        |
+| AI Model             | Google Gemini 2.0 Flash API |
+| Speech Recognition   | Web Speech API              |
+| Speech Synthesis     | Web Speech API              |
+| Deployment           | GitHub Pages                |
+
+---
+
+## Project Structure
+
+```text
 .
-├── index.html                  # App shell & all UI markup
-├── vite.config.js              # Vite build config (relative base path)
-├── package.json                # Dependencies & npm scripts
+├── index.html
+├── package.json
+├── vite.config.js
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml          # CI/CD: auto-deploy to GitHub Pages on push
+│       └── deploy.yml
 └── src/
-    ├── main.js                 # UI logic, event handlers, DOM orchestration
-    ├── agentState.js           # Core agent brain: state machine, personas, plan generation
-    ├── speech.js               # SpeechSynthesis & SpeechRecognition engine
-    └── style.css               # Full design system & component styles
+    ├── main.js
+    ├── agentState.js
+    ├── speech.js
+    └── style.css
 ```
 
 ---
 
-## 🚀 Getting Started
+## Installation
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) v18 or higher
-- A **Google Gemini API Key** — get one free at [aistudio.google.com](https://aistudio.google.com/app/apikey)
+* Node.js 18 or later
+* Google Gemini API Key
 
-### Installation
+### Clone the Repository
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-cd YOUR_REPO_NAME
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
 
-# 2. Install dependencies
+cd YOUR_REPOSITORY
+```
+
+### Install Dependencies
+
+```bash
 npm install
+```
 
-# 3. Start the development server
+### Start Development Server
+
+```bash
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173` (or the next available port).
+The application will be available at:
 
-### Setting Your API Key
-
-1. Open the app in your browser.
-2. In the header, paste your **Gemini API Key** into the password field.
-3. Click **Save** — the key is stored in your browser's `localStorage` (never sent to any server other than Google's API).
+```text
+http://localhost:5173
+```
 
 ---
 
-## 📦 Build & Deploy
+## Configuration
 
-### Build for Production
+### Google Gemini API Key
+
+1. Launch the application.
+2. Enter your Google Gemini API Key.
+3. Save the key.
+
+The API key is stored securely in the browser using `localStorage` and is only used for requests to Google's Gemini API.
+
+---
+
+## Production Build
+
+Create a production build:
 
 ```bash
 npm run build
 ```
 
-The production-ready files will be output to the `./dist` directory.
+Compiled files will be generated inside the `dist` directory.
 
-### Deploy to GitHub Pages
+---
 
-The repository includes a GitHub Actions workflow (`.github/workflows/deploy.yml`) that **automatically builds and deploys** the app to GitHub Pages on every push to `main` or `master`.
+## Deployment
 
-To enable it:
-1. Go to your repository **Settings → Pages**.
-2. Set the **Source** to **GitHub Actions**.
-3. Push to `main` — the workflow handles the rest.
+The project supports automatic deployment to GitHub Pages using GitHub Actions.
 
-You can also deploy manually:
+### Enable GitHub Pages
+
+1. Open the repository settings.
+2. Navigate to **Pages**.
+3. Select **GitHub Actions** as the deployment source.
+4. Push changes to the `main` or `master` branch.
+
+The workflow will automatically build and deploy the application.
+
+Manual deployment is also supported:
+
 ```bash
 npm run deploy
 ```
 
 ---
 
-## 🎙️ Voice Features
+## Browser Support
 
-| Feature | Browser Support |
-|---|---|
-| **Speech-to-Text (Mic input)** | Chrome, Edge (requires microphone permission) |
-| **Text-to-Speech (Voice output)** | All modern browsers |
-
-> **Note:** Voice recognition is not supported in Firefox or Safari. The mic button will show an error message in unsupported browsers.
+| Feature        | Chrome    | Edge      | Firefox       | Safari        |
+| -------------- | --------- | --------- | ------------- | ------------- |
+| Speech-to-Text | Supported | Supported | Not Supported | Not Supported |
+| Text-to-Speech | Supported | Supported | Supported     | Supported     |
 
 ---
 
-## 💬 Example Conversation
+## Example Interaction
 
+```text
+User:
+Research Tesla
+
+Assistant:
+What product or service are you planning to present to Tesla?
+
+User:
+Cloud Infrastructure
+
+Assistant:
+Research completed.
+
+A strategic conflict has been identified between Tesla's on-premises infrastructure and cloud adoption strategy.
+
+Which area should the account plan focus on?
+
+User:
+Cloud Strategy
+
+Assistant:
+Your Account Plan has been generated successfully.
+
+You can now refine any section using natural language.
 ```
-User:  "Research Tesla"
-Agent: "I'd be glad to help research Tesla, Inc. What product, service, or solution are you pitching to them?"
-
-User:  "Cloud storage infrastructure"
-Agent: [Runs simulated research logs...]
-       "⚔️ CONFLICT DETECTED: Tesla has both on-prem Dojo clusters and cloud workloads on AWS/Azure.
-        Which direction should we focus on? [Option A] [Option B]"
-
-User:  "Cloud"
-Agent: [Generates full Account Plan in the right-hand workspace]
-       "Your Account Plan is ready! You can edit any section. What would you like to refine?"
-
-User:  "Update the Value Proposition section to emphasize cost savings"
-Agent: [Updates the plan section live]
-       "Done! The Value Proposition has been updated to highlight cost efficiency..."
-```
 
 ---
 
-## 🤝 Contributing
+## Future Enhancements
 
-Contributions, issues, and feature requests are welcome! Feel free to open a pull request or file an issue.
+* Live web research integration
+* CRM integration (Salesforce, HubSpot)
+* PDF and DOCX export
+* Multi-language support
+* Team collaboration features
+* Authentication and user accounts
+* Analytics dashboard
+* Additional AI model support
 
 ---
+
+## Contributing
+
+Contributions are welcome.
+
+To contribute:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push the branch.
+5. Submit a Pull Request.
+
+---
+
+## License
+
+This project is licensed under the MIT License.
+
+---
+
+## Author
+
+Developed as an AI-powered sales enablement application demonstrating conversational AI, state management, Google Gemini API integration, and modern frontend development.
